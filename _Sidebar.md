@@ -21,9 +21,11 @@
 		*	[client icon](client icon)
 		*	[client modal](client modal)
 		*	[client photo](client photo)
+		*	[client photoview](client photoview)
 		*	[client time](client time)
 		*	[client share](client share)
 		*	[client map](client map)
+		*	[client geoloc](client geoloc)
 	* Server
 		*	[server event](server event)
 		*	[server plugin](server plugin)

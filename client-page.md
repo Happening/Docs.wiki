@@ -154,6 +154,30 @@ Exmple:
 		action: !-> Modal.show("Footie, footie, fooie!")
 ```
 
+Example with giving label a function:
+```coffeescript
+client.coffee:
+	Dom = require 'dom'
+	Modal = require 'modal'
+	Page = require 'page'
+
+	Page.setFooter label: !->
+		if !(ar = Db.shared.get "attendance")?
+			Dom.text tr("Join in!")
+		else
+			Dom.text if ar then tr("Don't go") else tr("Join in!")
+	, action: !->
+		Server.sync 'join', !->
+			if (value = Db.shared.get "attendance")?
+				Db.shared.modify "attendance", (v) -> !v
+			else
+				Db.shared.set "attendance", true
+
+server:coffee
+	exports.client_join = !->
+		Db.shared.modify "attendance", (v) -> !v
+```
+
 Alternatively, you can use it similar to `Dom.div`:
 ```coffeescript
 	Page = require 'page'
@@ -170,6 +194,17 @@ Alternatively, you can use it similar to `Dom.div`:
 				Dom.style
 					padding: '6px 8px'
 				Dom.text "Footers are part of the Dom and can contain other elements and styling"
+```
+
+#### `setBackgroundColor(color)`
+Change the background color of the div enclosing your Main.
+Normally, you would just change the background color in your main div. But since iOS 'overscrolls' the enclosing div is revealed.
+
+Simple Example:
+```coffeescript
+	Page = require 'page'
+
+	Page.setBackgroundColor '#191919'
 ```
 
 #### `setActions(actions) (env)`
