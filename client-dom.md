@@ -216,7 +216,7 @@ Example:
 	i = 0
 	el = null
 	req = null
-	
+
 	frame = (timestamp) !->
 		i++
 		el.setText "count " + (i%240)
@@ -250,6 +250,58 @@ Example:
 
 #### `overflow()`
 Sets the overflow property to 'overlay'
+
+### `trackTouch(cb, rootElement)`
+An abstraction for touch and mouse events. In the cases where 'onTap()' is not enough.
+
+You provide Dom.trackTouch with an callback function which receives an array of touches. In addition, you also need to provide a wrapped element from which the event is based.
+
+AS parameter it will receive an object for each touch (multi-touch supportive). Each is an object with the following members:
+* x : translated pixels from touch start
+* y : translated pixels from touch start
+* xc: translated pixels from origin of element
+* yc: translated pixels from origin of element
+* xo: start pixels from origin of element (doesn't change while dragging)
+* yo: start pixels from origin of element (doesn't change while dragging)
+* start: timestamp of the start of the thouch
+* id: touch index?
+* op: touch state, to be read as multiple flags in a byte, not as an integer:
+	* `touch.op&1` checks for the "touch start" state
+	* `touch.op&2` checks for the "touch move" state
+	* `touch.op&4` checks for the "touch end" state
+The return value of the callback function determines if the default touch behavior should be suppressed or not.
+Return either `true` or `false`
+
+Draggable box example:
+```coffeescript
+Dom = require 'dom'
+
+exports.render = !->
+	element = null
+	Dom.div !->
+		Dom.style
+			width: '100px'
+			height: '100px'
+			backgroundColor: 'wheat'
+			Box: 'center middle'
+		Dom.text "Drag me"
+
+		element = Dom.get()
+
+	Dom.trackTouch (touch1, touch2) -> # you can also use 'touches...'
+		if touch1
+			color = 'wheat'
+			if touch1.op&1 then color = 'DarkKhaki' # touch start
+			if touch1.op&2 then color = 'DarkSalmon' # touch move
+			if touch1.op&4 then color = 'DarkSeaGreen' # touch end
+			log color
+			x = touch1.x + touch1.xo
+			y = touch1.y + touch1.yo - 50 - element.height()/2 # delta y - starty - top bar - half element's height
+			element.style _transform: "translate(#{x + 'px'}, #{y + 'px'})"
+			element.style backgroundColor: color
+		return false # disable native scrolling
+	, Dom.get()
+```
 
 ## Prototype `NodeWrapper`
 

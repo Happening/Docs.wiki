@@ -2,8 +2,8 @@ Obtain information about users and groups
 
 ##Functions
 
-#### `userId`
-Obtain the user id of the user calling the server.
+#### `memberId`
+Obtain the member id of the user calling the server.
 
 Example:
 ```coffee
@@ -36,10 +36,10 @@ server.coffee:
 	Plugin = require 'plugin'
 
 	exports.client_comment = (data) !->
-		Db.shared.set 'comment' {"value": data, "user", Plugin.userId()} 
+		Db.shared.set 'comment' {"value": data, "user", Plugin.memberId()} 
 ```
 #### `uuid (memberId)`
-Returns the unique userId in exchange for the group-bound member Id.
+Returns the unique user id in exchange for the group-bound member Id.
 The uuid is unique for that user through the entire system, and can be used to identify a user through multiple plugins.
 
 Example:
@@ -47,29 +47,29 @@ Example:
 server.coffee:
 	Plugin = require 'plugin'
 
-	userUuid = Plugin.uuid Plugin.userId()
+	userUuid = Plugin.uuid Plugin.memberId()
 ```
 
 #### `groupName()`
 	Returns the group name as a string.
 
-#### `userName(id=userId())`
+#### `userName(id=memberId())`
 Returns the screen name for user.
 
-#### `userAvatar(id=userId())`
+#### `userAvatar(id=memberId())`
 Returns the  key of avatar for user, or false if there's none. 
 The only practical usage of this is to feed it into Ui.avatar.
 
 #### `assertAdmin()`
 Throws an error when the current user is not an admin.
 
-#### `isAdmin(id=userId())`
+#### `isAdmin(id=memberId())`
 Returns a boolean indicating the user is flagged as admin.
 
-#### `userIsBanned(id=userId())`
+#### `userIsBanned(id=memberId())`
 Returns a boolean indicating the user is banned.
 
-#### `isMock(id=userId())`
+#### `isMock(id=memberId())`
 Returns a boolean indicating the user is flagged as mock user.
 
 #### `ownerId()`

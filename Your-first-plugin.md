@@ -116,7 +116,7 @@ exports.client_addItem = (title) ->
 	maxId = Db.shared.modify 'maxId', (v) -> (v||0)+1
 	Db.shared.set 'items', maxId,
 		title: title
-		by: Plugin.userId()
+		by: Plugin.memberId()
 		time: new Date().getTime()
 ```
 

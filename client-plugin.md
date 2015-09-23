@@ -111,16 +111,16 @@ Note, this renders an empty avatar when the group avatar is set to random.
 #### `groupName() (env)`
 	Returns the group name as a string.
 
-#### `userInfo(id=userId()) (env)`
+#### `userInfo(id=memberId()) (env)`
 	Summons a modal revealing the information about the user.
 
-#### `userId() (env)`
-Returns the ID of current user.
+#### `memberId() (env)`
+Returns the id of current user within the current group.
 
-#### `userName(id=userId()) (env)`
+#### `userName(id=memberId()) (env)`
 Returns the screen name for user.
 
-#### `userAvatar(id=userId()) (env)`
+#### `userAvatar(id=memberId()) (env)`
 Returns the  key of avatar for user, or false if there's none. 
 The only practical usage of this is to feed it into Ui.avatar:
 ```coffeescript
@@ -128,13 +128,13 @@ The only practical usage of this is to feed it into Ui.avatar:
 	Ui = require 'ui'
 	Ui.avatar Plugin.userAvatar()
 ```
-#### `isAdmin(id=userId()) (env)`
+#### `isAdmin(id=memberId()) (env)`
 Returns a boolean indicating the user is flagged as admin.
 
-#### `userIsBanned(id=userId()) (env)`
+#### `userIsBanned(id=memberId()) (env)`
 Returns a boolean indicating the user is banned.
 
-#### `isAdmin(id=userId()) (env)`
+#### `isAdmin(id=memberId()) (env)`
 Returns a boolean indicating the user is flagged as admin.
 
 #### `assertAdmin() (env)`
